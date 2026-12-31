@@ -1169,6 +1169,8 @@ void RPackageLister::restoreState(RPackageLister::pkgState &state)
          deps->MarkAuto(*pkg->package(), (oldflags & RPackage::FIsAuto));
       }
    }
+   // Recompute deferred garbage flags before refreshing the package views.
+   group.release();
    notifyChange(NULL);
 }
 

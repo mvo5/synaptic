@@ -223,7 +223,7 @@ class RPackage
    void setKeep();
    void setInstall();
    void setReInstall(bool flag);
-   void setRemove(bool purge = false);
+   void setRemove(bool purge = false, bool overridePurge = false);
 
    void setPinned(bool flag);
 

@@ -938,8 +938,23 @@ void RPackage::setReInstall(bool flag)
 }
 
 
-void RPackage::setRemove(bool purge)
+void RPackage::setRemove(bool purge, bool overridePurge)
 {
+   if (overridePurge && !purge && (getFlags() & FPurge)) {
+      // APT keeps a previously requested purge when just marking a removal.
+      // Only an explicit user action may change that decision. The package
+      // is already marked for deletion, so do not resolve dependencies again.
+      {
+         pkgDepCache::ActionGroup group(*_depcache);
+         if (_depcache->MarkKeep(*_package, false) &&
+             !_depcache->MarkDelete(*_package, false))
+            _depcache->MarkDelete(*_package, true);
+      }
+      if (_notify)
+         _lister->notifyChange(this);
+      return;
+   }
+
    pkgProblemResolver Fix(_depcache);
 
    Fix.Clear(*_package);

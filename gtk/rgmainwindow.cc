@@ -1427,7 +1427,7 @@ void RGMainWindow::pkgRemoveHelper(RPackage *pkg, bool purge, bool withDeps)
       }
    }
    if (!withDeps)
-      pkg->setRemove(purge);
+      pkg->setRemove(purge, /* overridePurge */ true);
    else
       pkg->setRemoveWithDeps(true, false);
 }

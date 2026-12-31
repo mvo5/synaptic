@@ -1161,6 +1161,9 @@ void RPackageLister::restoreState(RPackageLister::pkgState &state)
          } else if (oldflags & RPackage::FInstall) {
             deps->MarkInstall(*(pkg->package()), true);
          } else if (oldflags & RPackage::FRemove) {
+            // Restore an exact removal mark, including undo/redo of a purge.
+            if ((flags & RPackage::FPurge) && !(oldflags & RPackage::FPurge))
+               deps->MarkKeep(*(pkg->package()), false);
             deps->MarkDelete(*(pkg->package()), oldflags & RPackage::FPurge);
          } else if (oldflags & RPackage::FKeep) {
             deps->MarkKeep(*(pkg->package()), false);
